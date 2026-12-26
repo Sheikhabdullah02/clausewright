@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Assistant: answers from university policy, with clause citations</title>
+<meta name="description" content="Ask a question about academic policy and get an answer quoted from the policy documents, with the clauses it came from.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238C2F45'/%3E%3Cpath d='M10 8h9l4 4v12H10z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M13 16h7M13 20h5' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* Direction: "registry desk". Cool grey paper, ink-navy text, one oxblood accent taken from
+   university seals. Clause numbers are the visual anchor: every claim points to one. */
+:root{
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fs-1:.875rem;--fs-2:1rem;--fs-3:1.125rem;--fs-4:1.5rem;--fs-5:2rem;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+  --r-1:4px;--r-2:8px;--r-3:12px;--dur:180ms;--ease:cubic-bezier(.2,.7,.3,1);
+  --bg:#F3F4F6;--surface:#FFFFFF;--surface-2:#E9EBEF;--ink:#1C2230;--ink-2:#4A5263;--line:#CDD2DB;
+  --accent:#8C2F45;--accent-ink:#FFFFFF;--accent-soft:#F6E6EA;
+  --info:#2B587F;--info-soft:#E3EDF6;--warn:#7F4A00;--warn-soft:#FAEBD4;--error:#A32A2A;--error-soft:#F8E1E1;--ok:#1E6A47;--ok-soft:#E0F0E7;
+  --bar:#8C2F45;--focus:#B86E00;--shadow:0 1px 2px rgba(28,34,48,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#111318;--surface:#1A1D24;--surface-2:#232731;--ink:#E7E9EE;--ink-2:#AEB4C2;--line:#343A47;
+  --accent:#E894A8;--accent-ink:#2A0E16;--accent-soft:#3A1E26;
+  --info:#9BC2E5;--info-soft:#1B2834;--warn:#EDB869;--warn-soft:#33270F;--error:#F19A9A;--error-soft:#3A1C1C;--ok:#80D2A8;--ok-soft:#183126;
+  --bar:#E894A8;--focus:#EDB869;--shadow:none;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111318;--surface:#1A1D24;--surface-2:#232731;--ink:#E7E9EE;--ink-2:#AEB4C2;--line:#343A47;
+  --accent:#E894A8;--accent-ink:#2A0E16;--accent-soft:#3A1E26;
+  --info:#9BC2E5;--info-soft:#1B2834;--warn:#EDB869;--warn-soft:#33270F;--error:#F19A9A;--error-soft:#3A1C1C;--ok:#80D2A8;--ok-soft:#183126;
+  --bar:#E894A8;--focus:#EDB869;--shadow:none;
+}}
+*{box-sizing:border-box}
+body{margin:0;font:400 var(--fs-2)/1.5 var(--font);color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:var(--sp-2);top:-100px;background:var(--surface);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-1);z-index:5}
+.skip:focus{top:var(--sp-2)}
+.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:64rem;margin:0 auto;padding:0 var(--sp-4)}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding-top:var(--sp-3);padding-bottom:var(--sp-3)}
+.brand{display:flex;align-items:center;gap:var(--sp-2);margin-right:auto}
+.brand h1{font-size:var(--fs-3);margin:0;font-weight:700;letter-spacing:-.01em}
+.seal{width:32px;height:32px;border-radius:var(--r-1);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-1);font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
+.pill.ai{border-color:var(--info);color:var(--info);background:var(--info-soft)}
+.btn{font:600 var(--fs-1)/1 var(--font);min-height:44px;padding:0 var(--sp-4);border-radius:var(--r-2);border:1px solid transparent;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;filter:none}
+.btn-icon{width:44px;padding:0;justify-content:center}
+
+main.wrap{padding-top:var(--sp-6);padding-bottom:var(--sp-7)}
+.intro h2{font-size:var(--fs-5);line-height:1.15;margin:0 0 var(--sp-2);letter-spacing:-.02em;max-width:22ch}
+.intro p{color:var(--ink-2);margin:0 0 var(--sp-5);max-width:65ch}
+form.ask{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-3);padding:var(--sp-4);box-shadow:var(--shadow)}
+form.ask label.q{display:block;font-weight:600;margin-bottom:var(--sp-2)}
+textarea{width:100%;font:400 var(--fs-2)/1.5 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-2);padding:var(--sp-3);min-height:72px;resize:vertical}
+textarea[aria-invalid="true"]{border-color:var(--error)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3)}
+.check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;cursor:pointer;font-size:var(--fs-1)}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.help{font-size:var(--fs-1);color:var(--ink-2);flex-basis:100%}
+.help.bad{color:var(--error);font-weight:600}
+.row .btn-primary{margin-left:auto}
+.examples{margin-top:var(--sp-4)}
+.examples h3{font-size:var(--fs-1);font-weight:600;color:var(--ink-2);margin:0 0 var(--sp-2)}
+.examples ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.chip{font:500 var(--fs-1)/1.3 var(--font);min-height:44px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-2);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--accent)}
+
+#results{margin-top:var(--sp-6)}
+#results:focus{outline:none}
+.grid{display:grid;gap:var(--sp-4)}
+.cols{display:grid;gap:var(--sp-4);grid-template-columns:1fr}
+@media (min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-3);padding:var(--sp-5);box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:var(--fs-3);margin:0 0 var(--sp-3);display:flex;align-items:center;gap:var(--sp-2)}
+.card.abstain{border-left:4px solid var(--info)}
+.card.err{border-left:4px solid var(--error);background:var(--error-soft)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-1);font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:var(--sp-3)}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.no{background:var(--info-soft);color:var(--info)}
+.status.warn{background:var(--warn-soft);color:var(--warn)}
+.status .icon{width:16px;height:16px}
+.qline{color:var(--ink-2);font-size:var(--fs-1);margin:0 0 var(--sp-2)}
+h4.qline{margin-top:var(--sp-5);font-weight:600}
+.claims{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-3)}
+.claims li{font-size:var(--fs-3);line-height:1.55;max-width:68ch}
+.ref{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;margin-left:4px;padding:0 6px;border-radius:var(--r-1);background:var(--accent-soft);color:var(--accent);font-size:.8125rem;font-weight:700;text-decoration:none;vertical-align:2px}
+.ref:hover{text-decoration:underline}
+.plain{white-space:pre-wrap;font-size:var(--fs-3);line-height:1.55;max-width:68ch;margin:0}
+.who{margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-2);background:var(--info-soft);color:var(--ink);display:flex;gap:var(--sp-3);align-items:flex-start}
+.who .icon{color:var(--info);margin-top:3px}
+.who b{display:block}
+.disclaimer{font-size:var(--fs-1);color:var(--ink-2);margin:var(--sp-4) 0 0;max-width:68ch}
+.removed{margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-2);background:var(--warn-soft)}
+.removed b{color:var(--warn)}
+.removed ul{margin:var(--sp-2) 0 0;padding-left:var(--sp-5)}
+.notes{font-size:var(--fs-1);color:var(--ink-2);margin:var(--sp-3) 0 0;padding-left:var(--sp-5)}
+.sources{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-2)}
+.sources li{display:flex;gap:var(--sp-3);align-items:baseline;padding:var(--sp-2);border-radius:var(--r-2)}
+.sources li:target{background:var(--accent-soft)}
+.sources .n{font-weight:700;color:var(--accent);min-width:24px}
+.clause{display:grid;grid-template-columns:4.5rem 1fr;gap:var(--sp-4);padding:var(--sp-4) 0;border-top:1px solid var(--line)}
+.clause:first-of-type{border-top:0;padding-top:0}
+.clause .num{font-size:var(--fs-4);font-weight:700;line-height:1.1;color:var(--accent);letter-spacing:-.02em}
+.clause .num small{display:block;font-size:.75rem;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-top:4px}
+.clause .cite{font-size:var(--fs-1);color:var(--ink-2);margin:0 0 var(--sp-1)}
+.clause p.t{margin:0 0 var(--sp-2);max-width:68ch}
+.score{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-1);color:var(--ink-2);flex-wrap:wrap}
+.meter{flex:0 1 160px;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--bar)}
+.used{font-weight:700;color:var(--ok);display:inline-flex;align-items:center;gap:4px}
+.used .icon{width:14px;height:14px}
+details{margin-top:var(--sp-4);font-size:var(--fs-1)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+dl.sig{display:grid;grid-template-columns:max-content 1fr;gap:var(--sp-1) var(--sp-4);margin:var(--sp-2) 0 0}
+dl.sig dt{color:var(--ink-2)}dl.sig dd{margin:0}
+.mode{font-size:var(--fs-1);color:var(--ink-2);margin:0 0 var(--sp-3)}
+.count{font-size:var(--fs-1);margin-top:var(--sp-3);display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.empty{text-align:left;padding:var(--sp-5);border:1px dashed var(--line);border-radius:var(--r-3);color:var(--ink-2)}
+.skel{display:grid;gap:10px}
+.skel i{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--surface-2),var(--line),var(--surface-2));background-size:200% 100%;animation:sh 1.2s linear infinite}
+.skel i:nth-child(2){width:80%}.skel i:nth-child(3){width:55%}
+@keyframes sh{to{background-position:-200% 0}}
+.fade{animation:in var(--dur) var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+footer{border-top:1px solid var(--line);padding:var(--sp-4) 0;font-size:var(--fs-1);color:var(--ink-2)}
+@media (max-width:600px){.intro h2{font-size:var(--fs-4)}.clause{grid-template-columns:1fr;gap:var(--sp-2)}.row .btn-primary{margin-left:0;width:100%;justify-content:center}.card{padding:var(--sp-4)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<a class="skip" href="#q">Skip to the question box</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+ <symbol id="i-cols" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+ <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+<header><div class="wrap">
+  <div class="brand"><span class="seal"><svg class="icon"><use href="#i-file"/></svg></span><h1>Policy Assistant</h1></div>
+  <span class="pill" id="modePill">Loading…</span>
+  <button class="btn btn-ghost btn-icon" id="theme" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="icon"><use href="#i-moon"/></svg></button>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="intro" aria-labelledby="intro-h">
+    <h2 id="intro-h">Ask about assessment, misconduct or extenuating circumstances</h2>
+    <p id="introText">Answers are taken only from the policy documents and every sentence points to the clause it comes from. When the documents do not settle a question, you get a clear "no answer" and who to contact instead.</p>
+  </section>
+
+  <form class="ask" id="f" novalidate>
+    <label class="q" for="q">Your question</label>
+    <textarea id="q" maxlength="1000" required aria-describedby="qhelp" placeholder="For example: how many resit attempts do I get?"></textarea>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="compare"> Compare with an answer that uses no documents</label>
+      <button class="btn btn-primary" id="send" type="submit"><svg class="icon"><use href="#i-search"/></svg>Get answer</button>
+      <span class="help" id="qhelp">Up to 1000 characters. Ctrl+Enter also sends.</span>
+    </div>
+    <div class="examples"><h3 id="ex-h">Try one of these</h3><ul id="examples" aria-labelledby="ex-h"></ul></div>
+  </form>
+
+  <section id="results" tabindex="-1" aria-live="polite" aria-label="Results">
+    <div class="empty" id="empty">Your answer, its sources and the clauses that were searched will appear here.</div>
+  </section>
+</main>
+<footer><div class="wrap" id="foot">This assistant is not an official university decision-maker. The sample policies are invented examples.</div></footer>
+
+<script>
+(() => {
+"use strict";
+const $ = (s) => document.querySelector(s);
+const form = $("#f"), q = $("#q"), send = $("#send"), help = $("#qhelp"), results = $("#results"), cmp = $("#compare"), themeBtn = $("#theme");
+const HELP = help.textContent; let MAX = 1000, busy = false, info = null;
+const REASONS = {
+  decision_request: "It asks for a decision on an individual case",
+  ambiguous: "The question could mean several different rules",
+  conflicting_evidence: "The matching clauses disagree",
+  model_abstained: "The matching clauses do not answer it",
+  unverified_answer: "The answer could not be checked against the clauses",
+  empty_query: "There were no searchable words in the question",
+  no_evidence: "No clause matched the question",
+  low_score: "The closest clauses are only weak matches",
+  low_coverage: "Too few of the question's words appear in the matching clauses",
+  no_model: "No language model is set up (offline mode)"
+};
+const DISCLAIMER = /\n*This is guidance based on the policy text[\s\S]*$/;
+
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function icon(id) { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "icon"); s.setAttribute("aria-hidden", "true");
+  const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#" + id); s.appendChild(u); return s; }
+function status(kind, iconId, text) { const s = el("div", "status " + kind); s.append(icon(iconId), document.createTextNode(text)); return s; }
+
+/* Theme follows the computer until chosen; the choice is remembered. */
+function theme() { return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+function paintTheme() { const d = theme() === "dark"; themeBtn.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); themeBtn.querySelector("use").setAttribute("href", d ? "#i-sun" : "#i-moon"); }
+try { const t = localStorage.getItem("rag-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+paintTheme();
+themeBtn.addEventListener("click", () => { const n = theme() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("rag-theme", n); } catch (e) {} paintTheme(); });
+
+async function loadInfo() {
+  const pill = $("#modePill");
+  try {
+    info = await (await fetch("/api/info")).json(); MAX = info.max_question_chars || MAX; q.maxLength = MAX;
+    help.textContent = "Up to " + MAX + " characters. Ctrl+Enter also sends.";
+    pill.textContent = ""; pill.className = "pill" + (info.llm ? " ai" : "");
+    pill.append(icon(info.llm ? "i-info" : "i-file"), document.createTextNode(info.llm ? "AI mode: " + info.rag_mode.replace(/^rag-llm:/, "") : "Offline mode: quotes clauses, no AI model"));
+    pill.title = info.documents.length + " policy documents, " + info.clauses + " clauses";
+    $("#foot").textContent = "Searching " + info.documents.map(d => d.title + " (" + d.year + ")").join(", ") + ". This assistant is not an official university decision-maker. The sample policies are invented examples.";
+    const ul = $("#examples"); info.examples.forEach(t => { const li = el("li"); const b = el("button", "chip", t); b.type = "button";
+      b.addEventListener("click", () => { q.value = t; validate(false); form.requestSubmit(); }); li.appendChild(b); ul.appendChild(li); });
+  } catch (e) { pill.textContent = "Not connected"; pill.className = "pill"; }
+}
+
+function clauseNumber(c) { return (c.chunk_id || "").split(":").pop() || c.clause || "?"; }
+
+function renderAnswer(a, title) {
+  const card = el("article", "card fade" + (a.abstained ? " abstain" : "")); const h = el("h3", null, title); card.appendChild(h);
+  if (a.mode !== "baseline-unavailable") card.appendChild(el("p", "mode", "Generated by: " + a.mode.replace(/^rag-/, "").replace(/^baseline-/, "")));
+  const refIndex = {}; (a.citations || []).forEach((c, i) => refIndex[c.chunk_id] = i + 1);
+  const prefix = title.startsWith("Without") ? "b" : "r";
+  if (a.mode === "baseline-unavailable") {
+    card.appendChild(status("no", "i-info", "Not run: needs a language model"));
+    card.appendChild(el("p", "plain", "Offline mode has no language model, so there is no document-free answer to compare. The answer from the policy clauses is shown alongside."));
+  } else if (a.abstained) {
+    card.appendChild(status("no", "i-info", "No answer given"));
+    const said = (a.text || "").replace(a.referral || "\u0000", "").trim(); card.appendChild(el("p", "plain", said || ((REASONS[a.reason] || "The policy documents do not answer this") + ".")));
+    if (a.referral) { const w = el("div", "who"); w.appendChild(icon("i-user")); const d = el("div"); d.append(el("b", null, "Who to ask"), document.createTextNode(a.referral)); w.appendChild(d); card.appendChild(w); }
+  } else {
+    const supported = (a.statements || []).filter(s => s.supported);
+    card.appendChild(supported.length ? status("ok", "i-check", "Answered from " + (a.citations || []).length + " clause" + ((a.citations || []).length === 1 ? "" : "s")) : status("warn", "i-alert", "Not checked against policy clauses"));
+    if (supported.length) { const ol = el("ul", "claims"); supported.forEach(s => { const li = el("li", null, s.text);
+        s.chunk_ids.forEach(id => { if (!refIndex[id]) return; const r = el("a", "ref", String(refIndex[id])); r.href = "#src-" + prefix + refIndex[id]; r.setAttribute("aria-label", "Source " + refIndex[id]); li.appendChild(r); });
+        ol.appendChild(li); }); card.appendChild(ol); }
+    else card.appendChild(el("p", "plain", (a.text || "").replace(DISCLAIMER, "")));
+  }
+  if (a.unsupported_claims && a.unsupported_claims.length) { const r = el("div", "removed");
+    r.appendChild(el("b", null, a.unsupported_claims.length + " sentence" + (a.unsupported_claims.length === 1 ? "" : "s") + " not supported by any policy clause" + (title.startsWith("Without") ? "" : " (removed)")));
+    const ul = el("ul"); a.unsupported_claims.forEach(t => ul.appendChild(el("li", null, t))); r.appendChild(ul); card.appendChild(r); }
+  if (a.notes && a.notes.length) { const ul = el("ul", "notes"); a.notes.forEach(n => ul.appendChild(el("li", null, n))); card.appendChild(ul); }
+  if (a.citations && a.citations.length) { card.appendChild(el("h4", "qline", "Sources")); const ol = el("ol", "sources");
+    a.citations.forEach((c, i) => { const li = el("li"); li.id = "src-" + prefix + (i + 1); li.append(el("span", "n", String(i + 1)), el("span", null, c.citation)); ol.appendChild(li); }); card.appendChild(ol); }
+  if (!a.abstained && DISCLAIMER.test(a.text || "")) card.appendChild(el("p", "disclaimer", "This is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."));
+  return card;
+}
+
+function renderRetrieval(a) {
+  const card = el("section", "card fade"); card.setAttribute("aria-labelledby", "ret-h"); const h = el("h3", null, "Clauses the search found"); h.id = "ret-h"; card.appendChild(h);
+  if (!a.retrieval || !a.retrieval.length) { card.appendChild(el("p", "plain", "No clause matched any word in the question.")); return card; }
+  card.appendChild(el("p", "mode", "Ranked by BM25 keyword relevance. Scores compare clauses for this question only; they are not probabilities."));
+  const used = new Set((a.citations || []).map(c => c.chunk_id)); const top = a.retrieval[0].score || 1;
+  a.retrieval.forEach(r => { const row = el("div", "clause"); const num = el("div", "num", r.clause || clauseNumber(r)); num.appendChild(el("small", null, "Rank " + r.rank)); row.appendChild(num);
+    const body = el("div"); body.append(el("p", "cite", r.citation), el("p", "t", r.text));
+    const sc = el("div", "score"); sc.appendChild(el("span", null, "Score " + r.score.toFixed(2))); const m = el("span", "meter"); m.setAttribute("aria-hidden", "true"); const fill = el("i"); fill.style.width = Math.max(4, Math.round(100 * r.score / top)) + "%"; m.appendChild(fill); sc.appendChild(m);
+    if (used.has(r.chunk_id)) { const u = el("span", "used"); u.append(icon("i-check"), document.createTextNode("Used in the answer")); sc.appendChild(u); }
+    body.appendChild(sc); row.appendChild(body); card.appendChild(row); });
+  const s = a.signals || {}; if (Object.keys(s).length) { const d = el("details"); d.appendChild(el("summary", null, "Why the assistant did or did not answer")); const dl = el("dl", "sig");
+    const add = (k, v) => { if (v === undefined) return; dl.append(el("dt", null, k), el("dd", null, String(v))); };
+    add("Best match score", s.top_score); add("Second match score", s.second_score); add("Question words found in supporting clauses", s.coverage !== undefined ? Math.round(s.coverage * 100) + "%" : undefined);
+    add("Clauses close to the best match", s.supporting_clauses); add("Searched words", (s.query_terms || []).join(", ")); if (s.conflict) add("Conflicting clauses", s.conflict.join(", "));
+    d.appendChild(dl); card.appendChild(d); }
+  return card;
+}
+
+function renderAll(data, question) {
+  results.textContent = ""; const wrap = el("div", "grid");
+  wrap.appendChild(el("p", "qline", "Question: " + question));
+  if (data.baseline) { const cols = el("div", "cols"); cols.append(renderAnswer(data.baseline, "Without documents (baseline)"), renderAnswer(data.rag, "With policy clauses (RAG)")); wrap.appendChild(cols);
+    if (data.baseline.mode === "baseline-unavailable") wrap.appendChild(el("p", "mode", "The no-document baseline needs a language model. Set RAG_LLM_PROVIDER and its API key before starting the app to see both answers side by side (see README)."));
+  } else wrap.appendChild(renderAnswer(data.rag, "Answer"));
+  wrap.appendChild(renderRetrieval(data.rag)); results.appendChild(wrap); results.focus({ preventScroll: true });
+  results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+function renderError(msg, retry) {
+  results.textContent = ""; const c = el("div", "card err fade"); c.setAttribute("role", "alert"); c.appendChild(status("warn", "i-alert", "Could not get an answer")); c.appendChild(el("p", null, msg));
+  const b = el("button", "btn btn-ghost"); b.type = "button"; b.append(icon("i-retry"), document.createTextNode("Try again")); b.addEventListener("click", retry); c.appendChild(b); results.appendChild(c);
+}
+
+async function ask(question, compare) {
+  busy = true; send.disabled = true; send.setAttribute("aria-busy", "true"); results.textContent = ""; results.setAttribute("aria-busy", "true");
+  const c = el("div", "card"); const sk = el("div", "skel"); sk.setAttribute("aria-label", "Searching the policy documents"); sk.append(el("i"), el("i"), el("i")); c.appendChild(sk); results.appendChild(c);
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, compare }) });
+    let d = null; try { d = await r.json(); } catch (e) {}
+    if (!r.ok) renderError((d && d.error ? d.error : "The server replied with error " + r.status + ".") + " Change the question and try again.", () => ask(question, compare));
+    else renderAll(d, question);
+  } catch (e) { renderError("The assistant is not running. Start it again with run.bat (Windows) or run.command (Mac), then press Try again.", () => ask(question, compare)); }
+  finally { busy = false; send.disabled = false; send.removeAttribute("aria-busy"); results.removeAttribute("aria-busy"); }
+}
+
+function validate(requireText) {
+  const v = q.value.trim(); let msg = "";
+  if (!v && requireText) msg = "Type a question first, for example: what is the late submission penalty?";
+  else if (q.value.length > MAX) msg = "Shorten the question to " + MAX + " characters or fewer.";
+  q.setAttribute("aria-invalid", msg ? "true" : "false"); help.classList.toggle("bad", !!msg);
+  help.textContent = msg || (q.value.length > MAX - 100 ? (MAX - q.value.length) + " characters left." : "Up to " + MAX + " characters. Ctrl+Enter also sends."); return !msg;
+}
+q.addEventListener("blur", () => { if (q.value) validate(false); });
+q.addEventListener("input", () => { if (q.getAttribute("aria-invalid") === "true" || q.value.length > MAX - 100) validate(false); });
+q.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
+form.addEventListener("submit", (e) => { e.preventDefault(); if (busy) return; if (!validate(true)) { q.focus(); return; } ask(q.value.trim(), cmp.checked); });
+loadInfo();
+})();
+</script></body></html>

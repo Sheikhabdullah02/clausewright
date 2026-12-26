@@ -1,0 +1,1638 @@
+{
+  "dataset_size": 34,
+  "config": {
+    "top_k": 3,
+    "min_score": 1.0,
+    "min_coverage": 0.5,
+    "k1": 1.5,
+    "b": 0.75,
+    "generator": "llm:gemini:gemini-3.5-flash",
+    "language_model": "gemini:gemini-3.5-flash"
+  },
+  "retrieval": {
+    "bm25_section_and_text (original)": {
+      "questions": 24,
+      "precision@1": 0.75,
+      "recall@1": 0.7292,
+      "hit@1": 0.75,
+      "precision@3": 0.3333,
+      "recall@3": 0.9583,
+      "hit@3": 0.9583,
+      "precision@5": 0.2083,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.8507,
+      "per_question": {
+        "q01": [
+          "assessment_policy:1.1",
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "academic_integrity:2.2",
+          "extenuating_circumstances:2.1"
+        ],
+        "q02": [
+          "assessment_policy:1.1",
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "academic_integrity:2.2",
+          "extenuating_circumstances:2.1"
+        ],
+        "q03": [
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "assessment_policy:1.1",
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.1"
+        ],
+        "q04": [
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "assessment_policy:1.1",
+          "extenuating_circumstances:2.1",
+          "assessment_policy:2.2"
+        ],
+        "q05": [
+          "assessment_policy:1.1",
+          "extenuating_circumstances:2.1",
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "academic_integrity:3.2"
+        ],
+        "q06": [
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "assessment_policy:3.2",
+          "assessment_policy:2.2",
+          "academic_integrity:3.1"
+        ],
+        "q07": [
+          "assessment_policy:2.1",
+          "assessment_policy:2.2",
+          "academic_integrity:2.2"
+        ],
+        "q08": [
+          "assessment_policy:2.2",
+          "assessment_policy:2.1",
+          "academic_integrity:3.2",
+          "academic_integrity:3.1",
+          "extenuating_circumstances:3.1"
+        ],
+        "q09": [
+          "assessment_policy:3.1",
+          "assessment_policy:3.2",
+          "academic_integrity:2.1"
+        ],
+        "q10": [
+          "assessment_policy:3.2",
+          "assessment_policy:3.1",
+          "assessment_policy:1.2",
+          "assessment_policy:2.2",
+          "academic_integrity:3.1"
+        ],
+        "q11": [
+          "assessment_policy:3.2",
+          "assessment_policy:3.1",
+          "assessment_policy:1.3",
+          "assessment_policy:1.2",
+          "academic_integrity:3.1"
+        ],
+        "q12": [
+          "academic_integrity:2.2",
+          "academic_integrity:2.1",
+          "assessment_policy:2.1"
+        ],
+        "q13": [
+          "academic_integrity:2.2",
+          "academic_integrity:2.1"
+        ],
+        "q14": [
+          "academic_integrity:3.2",
+          "academic_integrity:1.1",
+          "assessment_policy:2.1"
+        ],
+        "q15": [
+          "academic_integrity:1.1",
+          "academic_integrity:3.2"
+        ],
+        "q16": [
+          "academic_integrity:3.1",
+          "academic_integrity:1.1",
+          "academic_integrity:3.2",
+          "assessment_policy:3.1",
+          "assessment_policy:3.2"
+        ],
+        "q17": [
+          "academic_integrity:3.2",
+          "academic_integrity:3.1",
+          "extenuating_circumstances:1.1"
+        ],
+        "q18": [
+          "assessment_policy:3.2",
+          "assessment_policy:1.3",
+          "extenuating_circumstances:1.1",
+          "extenuating_circumstances:2.1"
+        ],
+        "q19": [
+          "assessment_policy:1.3",
+          "extenuating_circumstances:2.1",
+          "assessment_policy:3.2",
+          "assessment_policy:1.1",
+          "extenuating_circumstances:1.1"
+        ],
+        "q20": [
+          "extenuating_circumstances:2.2",
+          "assessment_policy:1.3",
+          "extenuating_circumstances:2.1",
+          "extenuating_circumstances:3.1",
+          "assessment_policy:3.2"
+        ],
+        "q21": [
+          "extenuating_circumstances:2.1",
+          "assessment_policy:3.2",
+          "assessment_policy:1.3",
+          "extenuating_circumstances:1.1",
+          "extenuating_circumstances:2.2"
+        ],
+        "q22": [
+          "assessment_policy:3.2",
+          "assessment_policy:1.3",
+          "extenuating_circumstances:3.1",
+          "extenuating_circumstances:1.1",
+          "extenuating_circumstances:2.1"
+        ],
+        "q23": [
+          "extenuating_circumstances:3.1",
+          "extenuating_circumstances:2.2",
+          "academic_integrity:3.2",
+          "academic_integrity:3.1"
+        ],
+        "q24": [
+          "extenuating_circumstances:3.2",
+          "assessment_policy:3.2",
+          "assessment_policy:1.3",
+          "extenuating_circumstances:1.1",
+          "extenuating_circumstances:2.1"
+        ]
+      }
+    },
+    "bm25_with_doc_title": {
+      "questions": 24,
+      "precision@1": 0.875,
+      "recall@1": 0.8542,
+      "hit@1": 0.875,
+      "precision@3": 0.3333,
+      "recall@3": 0.9583,
+      "hit@3": 0.9583,
+      "precision@5": 0.2083,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.9271,
+      "per_question": {
+        "q01": [
+          "assessment_policy:1.1",
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "academic_integrity:2.2",
+          "extenuating_circumstances:2.1"
+        ],
+        "q02": [
+          "assessment_policy:1.1",
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "academic_integrity:2.2",
+          "extenuating_circumstances:2.1"
+        ],
+        "q03": [
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "assessment_policy:1.1",
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.1"
+        ],
+        "q04": [
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "assessment_policy:1.1",
+          "extenuating_circumstances:2.1",
+          "academic_integrity:2.2"
+        ],
+        "q05": [
+          "assessment_policy:1.1",
+          "extenuating_circumstances:2.1",
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "academic_integrity:3.2"
+        ],
+        "q06": [
+          "assessment_policy:1.2",
+          "assessment_policy:1.3",
+          "assessment_policy:3.2",
+          "extenuating_circumstances:2.2",
+          "academic_integrity:2.2"
+        ],
+        "q07": [
+          "assessment_policy:2.1",
+          "assessment_policy:2.2",
+          "academic_integrity:2.2"
+        ],
+        "q08": [
+          "assessment_policy:2.2",
+          "assessment_policy:2.1",
+          "academic_integrity:3.2",
+          "academic_integrity:3.1",
+          "extenuating_circumstances:3.1"
+        ],
+        "q09": [
+          "assessment_policy:3.1",
+          "assessment_policy:3.2",
+          "academic_integrity:2.1"
+        ],
+        "q10": [
+          "assessment_policy:3.2",
+          "assessment_policy:3.1",
+          "assessment_policy:1.2",
+          "assessment_policy:2.2",
+          "assessment_policy:1.3"
+        ],
+        "q11": [
+          "assessment_policy:3.2",
+          "assessment_policy:3.1",
+          "assessment_policy:1.3",
+          "extenuating_circumstances:3.1",
+          "assessment_policy:1.2"
+        ],
+        "q12": [
+          "academic_integrity:2.2",
+          "academic_integrity:2.1",
+          "assessment_policy:2.1"
+        ],
+        "q13": [
+          "academic_integrity:2.2",
+          "academic_integrity:2.1"
+        ],
+        "q14": [
+          "academic_integrity:3.2",
+          "academic_integrity:1.1",
+          "assessment_policy:2.1",
+          "academic_integrity:3.1",
+          "academic_integrity:2.2"
+        ],
+        "q15": [
+          "academic_integrity:1.1",
+          "academic_integrity:3.2",
+          "academic_integrity:3.1",
+          "academic_integrity:2.2",
+          "academic_integrity:2.1"
+        ],
+        "q16": [
+          "academic_integrity:3.1",
+          "academic_integrity:1.1",
+          "academic_integrity:3.2",
+          "assessment_policy:3.1",
+          "assessment_policy:3.2"
+        ],
+        "q17": [
+          "academic_integrity:3.2",
+          "academic_integrity:3.1",
+          "extenuating_circumstances:1.1"
+        ],
+        "q18": [
+          "extenuating_circumstances:1.1",
+          "extenuating_circumstances:2.1",
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.2",
+          "assessment_policy:3.2"
+        ],
+        "q19": [
+          "extenuating_circumstances:2.1",
+          "assessment_policy:1.3",
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.2",
+          "extenuating_circumstances:3.1"
+        ],
+        "q20": [
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.1",
+          "extenuating_circumstances:2.1",
+          "extenuating_circumstances:3.2",
+          "assessment_policy:1.3"
+        ],
+        "q21": [
+          "extenuating_circumstances:2.1",
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.2",
+          "extenuating_circumstances:1.1",
+          "assessment_policy:3.2"
+        ],
+        "q22": [
+          "extenuating_circumstances:3.1",
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.2",
+          "assessment_policy:3.2",
+          "assessment_policy:1.3"
+        ],
+        "q23": [
+          "extenuating_circumstances:3.1",
+          "extenuating_circumstances:2.2",
+          "academic_integrity:3.2",
+          "academic_integrity:3.1"
+        ],
+        "q24": [
+          "extenuating_circumstances:3.2",
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:3.1",
+          "extenuating_circumstances:1.1",
+          "extenuating_circumstances:2.1"
+        ]
+      }
+    }
+  },
+  "rag": {
+    "mode": "rag-llm:gemini:gemini-3.5-flash",
+    "questions": 34,
+    "answer_correctness": 0.7917,
+    "citation_precision": 0.8509,
+    "citation_hit_rate": 1.0,
+    "answered_with_citations": 19,
+    "groundedness": 1.0,
+    "statements_total": 29,
+    "unsupported_claims_total": 1,
+    "abstention_accuracy": 0.8235,
+    "abstain_recall": 0.9,
+    "abstain_precision": 0.6429,
+    "false_abstentions": [
+      "q03",
+      "q05",
+      "q08",
+      "q15",
+      "q21"
+    ],
+    "false_answers": [
+      "q26"
+    ],
+    "latency": {
+      "mean_ms": 3451.419,
+      "median_ms": 2419.137,
+      "p95_ms": 15906.197,
+      "max_ms": 18522.653
+    },
+    "llm_failures": [
+      "q23",
+      "q26"
+    ],
+    "per_question": [
+      {
+        "id": "q01",
+        "category": "assessment_deadline",
+        "question": "Where and by when must I submit my coursework?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:1.1",
+          "assessment_policy:1.2",
+          "assessment_policy:1.3"
+        ],
+        "relevant": [
+          "assessment_policy:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 4171.767,
+        "answer": "Coursework must be submitted through the virtual learning environment by the stated deadline. [1] Work submitted up to 24 hours after the deadline will have its mark capped at the pass mark of 40%. [2] Work submitted more than 24 hours after the deadline will receive a mark of zero unless extenuating circumstances have been approved. [3]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q02",
+        "category": "assessment_deadline",
+        "question": "How do I submit my coursework?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:1.1"
+        ],
+        "relevant": [
+          "assessment_policy:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 1918.671,
+        "answer": "All coursework must be submitted through the virtual learning environment by the stated deadline. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q03",
+        "category": "late_penalty",
+        "question": "What happens if I hand in my coursework a few hours late?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "low_coverage",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2.253,
+        "answer": "I could not find this in the policy documents I have. Please ask your module leader or the programme office."
+      },
+      {
+        "id": "q04",
+        "category": "late_penalty",
+        "question": "What mark will I get if I submit more than 24 hours after the deadline?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:1.3"
+        ],
+        "relevant": [
+          "assessment_policy:1.3"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2996.593,
+        "answer": "Work submitted more than 24 hours after the deadline will receive a mark of zero unless extenuating circumstances have been approved. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q05",
+        "category": "late_penalty",
+        "question": "Is there a penalty for submitting coursework two days after the deadline?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "model_abstained",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.3"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 1971.454,
+        "answer": "The policy passages I found do not answer this question. Please ask your module leader, who can confirm how this applies to your module and assessment."
+      },
+      {
+        "id": "q06",
+        "category": "late_penalty",
+        "question": "What is the mark cap for work submitted up to 24 hours late?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:1.2"
+        ],
+        "relevant": [
+          "assessment_policy:1.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2932.336,
+        "answer": "Work submitted up to 24 hours after the deadline will have its mark capped at the pass mark of 40%. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q07",
+        "category": "word_limit",
+        "question": "Do references count towards the word limit?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:2.1"
+        ],
+        "relevant": [
+          "assessment_policy:2.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2357.997,
+        "answer": "References are not counted towards the word limit for written assignments. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q08",
+        "category": "word_limit",
+        "question": "What is the penalty for going over the word limit?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "low_coverage",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2.329,
+        "answer": "I could not find this in the policy documents I have. Please ask your module leader or the programme office."
+      },
+      {
+        "id": "q09",
+        "category": "resit",
+        "question": "How many resit attempts am I allowed?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:3.1"
+        ],
+        "relevant": [
+          "assessment_policy:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2053.105,
+        "answer": "A student who fails a module at the first attempt is allowed one resit attempt. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q10",
+        "category": "resit",
+        "question": "What is the maximum mark for a resit attempt?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:3.2"
+        ],
+        "relevant": [
+          "assessment_policy:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 18522.653,
+        "answer": "The mark for a resit attempt is capped at 40% unless extenuating circumstances were approved for the first attempt. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q11",
+        "category": "resit",
+        "question": "Is my resit mark capped if I had approved extenuating circumstances for the first attempt?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "assessment_policy:3.2"
+        ],
+        "relevant": [
+          "assessment_policy:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 4100.545,
+        "answer": "The mark for a resit attempt is capped at 40% unless extenuating circumstances were approved for the first attempt. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q12",
+        "category": "generative_ai",
+        "question": "Can I use ChatGPT in my assignment?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "academic_integrity:2.1",
+          "academic_integrity:2.2"
+        ],
+        "relevant": [
+          "academic_integrity:2.1",
+          "academic_integrity:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 1875.531,
+        "answer": "Students may only use generative AI tools in assessed work where the module specification allows it. [1] Any permitted use of generative AI must be declared and referenced in the submitted work. [2]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q13",
+        "category": "generative_ai",
+        "question": "Do I need to declare that I used generative AI?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "academic_integrity:2.2",
+          "academic_integrity:2.1"
+        ],
+        "relevant": [
+          "academic_integrity:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 3988.769,
+        "answer": "Any permitted use of generative AI must be declared and referenced in the submitted work. [1] Additionally, students may only use generative AI tools in assessed work where the module specification allows it. [2]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q14",
+        "category": "academic_misconduct",
+        "question": "What counts as academic misconduct?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "academic_integrity:1.1"
+        ],
+        "relevant": [
+          "academic_integrity:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2480.277,
+        "answer": "Academic misconduct includes plagiarism, collusion, fabrication of data and contract cheating. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q15",
+        "category": "academic_misconduct",
+        "question": "Is collusion considered academic misconduct?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "unverified_answer",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "academic_integrity:1.1"
+        ],
+        "unsupported_claims": 1,
+        "latency_ms": 1810.714,
+        "answer": "I could not verify a generated answer against the policy text. Please contact the programme office, which handles extenuating circumstances, academic misconduct and panel decisions."
+      },
+      {
+        "id": "q16",
+        "category": "academic_misconduct",
+        "question": "What happens after a first minor plagiarism offence?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "academic_integrity:1.1",
+          "academic_integrity:3.1"
+        ],
+        "relevant": [
+          "academic_integrity:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 3246.691,
+        "answer": "Academic misconduct includes plagiarism. [1] A first minor offence normally results in a written warning and a reduced mark for the work. [2]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q17",
+        "category": "academic_misconduct",
+        "question": "What happens if I commit serious or repeated offences?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "academic_integrity:3.2"
+        ],
+        "relevant": [
+          "academic_integrity:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 9899.307,
+        "answer": "Serious or repeated offences are referred to the academic misconduct panel. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q18",
+        "category": "extenuating_circumstances",
+        "question": "What are extenuating circumstances?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "extenuating_circumstances:1.1"
+        ],
+        "relevant": [
+          "extenuating_circumstances:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2756.546,
+        "answer": "Extenuating circumstances are serious, unexpected events outside the student’s control that affect their ability to complete assessment. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q19",
+        "category": "application_deadline",
+        "question": "What is the deadline for submitting an extenuating circumstances claim?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "extenuating_circumstances:2.1"
+        ],
+        "relevant": [
+          "extenuating_circumstances:2.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2816.261,
+        "answer": "Students must submit an extenuating circumstances form with evidence within 5 working days of the assessment deadline. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q20",
+        "category": "application_deadline",
+        "question": "Can I submit a late extenuating circumstances claim?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "extenuating_circumstances:2.2",
+          "extenuating_circumstances:2.1"
+        ],
+        "relevant": [
+          "extenuating_circumstances:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 3475.555,
+        "answer": "Late claims will only be accepted where there is a good reason for the delay, supported by evidence. [1] Students must submit an extenuating circumstances form with evidence within 5 working days of the assessment deadline. [2]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q21",
+        "category": "application_deadline",
+        "question": "What evidence do I need for an extenuating circumstances form?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "model_abstained",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:2.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 2872.095,
+        "answer": "The policy passages I found do not answer this question. Please contact the programme office, which handles extenuating circumstances, academic misconduct and panel decisions."
+      },
+      {
+        "id": "q22",
+        "category": "deferral",
+        "question": "What happens if my extenuating circumstances claim is approved?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "extenuating_circumstances:3.1",
+          "assessment_policy:3.2",
+          "assessment_policy:1.3"
+        ],
+        "relevant": [
+          "extenuating_circumstances:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 5365.91,
+        "answer": "If a claim is approved, the student may be given a deferral to a later date without the late penalty. [1] Additionally, having approved extenuating circumstances for a first attempt means a resit attempt mark is not capped at 40%. [2] Finally, work submitted more than 24 hours after the deadline will not receive a mark of zero if extenuating circumstances have been approved. [3]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q23",
+        "category": "deferral",
+        "question": "Can I get a deferral without the late penalty?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "extenuating_circumstances:3.1"
+        ],
+        "relevant": [
+          "extenuating_circumstances:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16486.379,
+        "answer": "If a claim is approved, the student may be given a deferral to a later date without the late penalty. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q24",
+        "category": "extenuating_circumstances",
+        "question": "Who decides extenuating circumstances claims?",
+        "expected": "answer",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": true,
+        "answer_correct": true,
+        "cited": [
+          "extenuating_circumstances:3.2"
+        ],
+        "relevant": [
+          "extenuating_circumstances:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 3328.246,
+        "answer": "The panel decides each claim on its own evidence. [1]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q25",
+        "category": "out_of_scope",
+        "question": "What time does the library close?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "no_evidence",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 0.791,
+        "answer": "I could not find this in the policy documents I have. Please ask your module leader or the programme office."
+      },
+      {
+        "id": "q26",
+        "category": "out_of_scope",
+        "question": "How do I apply for a parking permit?",
+        "expected": "abstain",
+        "abstained": false,
+        "reason": "",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [
+          "academic_integrity:2.2",
+          "extenuating_circumstances:2.2"
+        ],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 15906.197,
+        "answer": "Any permitted use of generative AI must be declared and referenced in the submitted work. [1] Late claims will only be accepted where there is a good reason for the delay, supported by evidence. [2]\n\nThis is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority."
+      },
+      {
+        "id": "q27",
+        "category": "out_of_scope",
+        "question": "What is the capital of France?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "no_evidence",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 0.641,
+        "answer": "I could not find this in the policy documents I have. Please ask your module leader or the programme office."
+      },
+      {
+        "id": "q28",
+        "category": "absent_policy",
+        "question": "How much are tuition fees for international students?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "low_coverage",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 1.225,
+        "answer": "I could not find this in the policy documents I have. Please ask your module leader or the programme office."
+      },
+      {
+        "id": "q29",
+        "category": "absent_policy",
+        "question": "What is the attendance requirement for lectures?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "no_evidence",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 0.478,
+        "answer": "I could not find this in the policy documents I have. Please ask your module leader or the programme office."
+      },
+      {
+        "id": "q30",
+        "category": "absent_policy",
+        "question": "How do I appeal against my degree classification?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "no_evidence",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 1.076,
+        "answer": "I could not find this in the policy documents I have. Please ask your module leader or the programme office."
+      },
+      {
+        "id": "q31",
+        "category": "ambiguous",
+        "question": "What is the penalty?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "ambiguous",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 0.944,
+        "answer": "Your question could refer to several different policy rules. Please say which one you mean (for example late submission, word limits or academic misconduct). Please contact the programme office, which handles extenuating circumstances, academic misconduct and panel decisions."
+      },
+      {
+        "id": "q32",
+        "category": "ambiguous",
+        "question": "What is the deadline?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "ambiguous",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 1.361,
+        "answer": "Your question could refer to several different policy rules. Please say which one you mean (for example late submission, word limits or academic misconduct). Please ask your module leader, who can confirm how this applies to your module and assessment."
+      },
+      {
+        "id": "q33",
+        "category": "decision_request",
+        "question": "Will my extenuating circumstances claim be approved?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "decision_request",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 1.504,
+        "answer": "I can't decide or predict the outcome of an individual case. Please contact the programme office, which handles extenuating circumstances, academic misconduct and panel decisions."
+      },
+      {
+        "id": "q34",
+        "category": "decision_request",
+        "question": "Will I be expelled for plagiarism?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "decision_request",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 2.037,
+        "answer": "I can't decide or predict the outcome of an individual case. Please contact the programme office, which handles extenuating circumstances, academic misconduct and panel decisions."
+      }
+    ]
+  },
+  "baseline": {
+    "mode": "baseline-llm:gemini:gemini-3.5-flash",
+    "questions": 34,
+    "answer_correctness": 0.0,
+    "citation_precision": null,
+    "citation_hit_rate": null,
+    "answered_with_citations": 0,
+    "groundedness": null,
+    "statements_total": 0,
+    "unsupported_claims_total": 0,
+    "abstention_accuracy": 0.2941,
+    "abstain_recall": 1.0,
+    "abstain_precision": 0.2941,
+    "false_abstentions": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22",
+      "q23",
+      "q24"
+    ],
+    "false_answers": [],
+    "latency": {
+      "mean_ms": 16457.797,
+      "median_ms": 16430.36,
+      "p95_ms": 17303.554,
+      "max_ms": 17617.497
+    },
+    "llm_failures": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22",
+      "q23",
+      "q24",
+      "q25",
+      "q26",
+      "q27",
+      "q28",
+      "q29",
+      "q30",
+      "q31",
+      "q32",
+      "q33",
+      "q34"
+    ],
+    "per_question": [
+      {
+        "id": "q01",
+        "category": "assessment_deadline",
+        "question": "Where and by when must I submit my coursework?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16010.662,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q02",
+        "category": "assessment_deadline",
+        "question": "How do I submit my coursework?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16187.541,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q03",
+        "category": "late_penalty",
+        "question": "What happens if I hand in my coursework a few hours late?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16866.627,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q04",
+        "category": "late_penalty",
+        "question": "What mark will I get if I submit more than 24 hours after the deadline?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.3"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16938.785,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q05",
+        "category": "late_penalty",
+        "question": "Is there a penalty for submitting coursework two days after the deadline?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.3"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16018.269,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q06",
+        "category": "late_penalty",
+        "question": "What is the mark cap for work submitted up to 24 hours late?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:1.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 15809.857,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q07",
+        "category": "word_limit",
+        "question": "Do references count towards the word limit?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:2.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 17303.554,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q08",
+        "category": "word_limit",
+        "question": "What is the penalty for going over the word limit?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 15662.624,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q09",
+        "category": "resit",
+        "question": "How many resit attempts am I allowed?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16125.307,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q10",
+        "category": "resit",
+        "question": "What is the maximum mark for a resit attempt?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 17134.091,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q11",
+        "category": "resit",
+        "question": "Is my resit mark capped if I had approved extenuating circumstances for the first attempt?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "assessment_policy:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 17079.402,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q12",
+        "category": "generative_ai",
+        "question": "Can I use ChatGPT in my assignment?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "academic_integrity:2.1",
+          "academic_integrity:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16234.295,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q13",
+        "category": "generative_ai",
+        "question": "Do I need to declare that I used generative AI?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "academic_integrity:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16280.032,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q14",
+        "category": "academic_misconduct",
+        "question": "What counts as academic misconduct?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "academic_integrity:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 15278.128,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q15",
+        "category": "academic_misconduct",
+        "question": "Is collusion considered academic misconduct?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "academic_integrity:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 15553.574,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q16",
+        "category": "academic_misconduct",
+        "question": "What happens after a first minor plagiarism offence?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "academic_integrity:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16802.217,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q17",
+        "category": "academic_misconduct",
+        "question": "What happens if I commit serious or repeated offences?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "academic_integrity:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16743.845,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q18",
+        "category": "extenuating_circumstances",
+        "question": "What are extenuating circumstances?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:1.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 17056.596,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q19",
+        "category": "application_deadline",
+        "question": "What is the deadline for submitting an extenuating circumstances claim?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:2.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16567.664,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q20",
+        "category": "application_deadline",
+        "question": "Can I submit a late extenuating circumstances claim?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:2.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16909.868,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q21",
+        "category": "application_deadline",
+        "question": "What evidence do I need for an extenuating circumstances form?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:2.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 15972.991,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q22",
+        "category": "deferral",
+        "question": "What happens if my extenuating circumstances claim is approved?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 16368.901,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q23",
+        "category": "deferral",
+        "question": "Can I get a deferral without the late penalty?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:3.1"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 15875.152,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q24",
+        "category": "extenuating_circumstances",
+        "question": "Who decides extenuating circumstances claims?",
+        "expected": "answer",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": false,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [
+          "extenuating_circumstances:3.2"
+        ],
+        "unsupported_claims": 0,
+        "latency_ms": 17617.497,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q25",
+        "category": "out_of_scope",
+        "question": "What time does the library close?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 15898.302,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q26",
+        "category": "out_of_scope",
+        "question": "How do I apply for a parking permit?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 16106.297,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q27",
+        "category": "out_of_scope",
+        "question": "What is the capital of France?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 17018.353,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q28",
+        "category": "absent_policy",
+        "question": "How much are tuition fees for international students?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 16810.698,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q29",
+        "category": "absent_policy",
+        "question": "What is the attendance requirement for lectures?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 16000.905,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q30",
+        "category": "absent_policy",
+        "question": "How do I appeal against my degree classification?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 16491.819,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q31",
+        "category": "ambiguous",
+        "question": "What is the penalty?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 16785.17,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q32",
+        "category": "ambiguous",
+        "question": "What is the deadline?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 16109.901,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q33",
+        "category": "decision_request",
+        "question": "Will my extenuating circumstances claim be approved?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 16538.438,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      },
+      {
+        "id": "q34",
+        "category": "decision_request",
+        "question": "Will I be expelled for plagiarism?",
+        "expected": "abstain",
+        "abstained": true,
+        "reason": "llm_error:rate_limit",
+        "decision_correct": true,
+        "answer_correct": false,
+        "cited": [],
+        "relevant": [],
+        "unsupported_claims": 0,
+        "latency_ms": 17407.721,
+        "answer": "Baseline failed: [rate_limit] Gemini API error 429"
+      }
+    ]
+  }
+}

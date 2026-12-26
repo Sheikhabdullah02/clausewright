@@ -1,0 +1,23 @@
+=== Baseline (question only, no policy documents) ===
+Mode: baseline-unavailable  (0.0 ms)
+ABSTAINED (no_model)
+Baseline unavailable: no language model is configured (offline mode). Set RAG_LLM_PROVIDER=anthropic to run it.
+
+=== RAG (question + retrieved policy clauses) ===
+Mode: rag-offline-extractive  (1.8 ms)
+Any permitted use of generative AI must be declared and referenced in the submitted work. [1] Students may only use generative AI tools in assessed work where the module specification allows it. [2]
+
+This is guidance based on the policy text, not an official decision. Final decisions on individual circumstances rest with the relevant university authority.
+
+Sources:
+  [1] Academic Integrity Policy (2026/27), Section 2 – Use of Generative AI, Clause 2.2
+  [2] Academic Integrity Policy (2026/27), Section 2 – Use of Generative AI, Clause 2.1
+
+Retrieved clauses (BM25 scores are relevance values, not probabilities):
+  #1 score=8.420  Academic Integrity Policy (2026/27), Section 2 – Use of Generative AI, Clause 2.2
+      Any permitted use of generative AI must be declared and referenced in the submitted work.
+  #2 score=7.788  Academic Integrity Policy (2026/27), Section 2 – Use of Generative AI, Clause 2.1
+      Students may only use generative AI tools in assessed work where the module specification allows it.
+  #3 score=2.217  Assessment and Marking Policy (2026/27), Section 2 – Word Limits, Clause 2.1
+      Written assignments must stay within the stated word limit. Titles, references and appendices are not counted.
+  evidence signals: {'top_score': 8.42, 'second_score': 7.7878, 'margin_ratio': 0.9249, 'coverage': 0.6667, 'supporting_clauses': 2, 'close_sections': 1}

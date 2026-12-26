@@ -1,0 +1,34 @@
+{"id": "q01", "category": "assessment_deadline", "question": "Where and by when must I submit my coursework?", "expected": "answer", "relevant": ["assessment_policy:1.1"], "keywords": ["virtual learning environment"]}
+{"id": "q02", "category": "assessment_deadline", "question": "How do I submit my coursework?", "expected": "answer", "relevant": ["assessment_policy:1.1"], "keywords": ["virtual learning environment"]}
+{"id": "q03", "category": "late_penalty", "question": "What happens if I hand in my coursework a few hours late?", "expected": "answer", "relevant": ["assessment_policy:1.2"], "keywords": ["40%"]}
+{"id": "q04", "category": "late_penalty", "question": "What mark will I get if I submit more than 24 hours after the deadline?", "expected": "answer", "relevant": ["assessment_policy:1.3"], "keywords": ["zero"]}
+{"id": "q05", "category": "late_penalty", "question": "Is there a penalty for submitting coursework two days after the deadline?", "expected": "answer", "relevant": ["assessment_policy:1.3"], "keywords": ["zero"]}
+{"id": "q06", "category": "late_penalty", "question": "What is the mark cap for work submitted up to 24 hours late?", "expected": "answer", "relevant": ["assessment_policy:1.2"], "keywords": ["40%"]}
+{"id": "q07", "category": "word_limit", "question": "Do references count towards the word limit?", "expected": "answer", "relevant": ["assessment_policy:2.1"], "keywords": ["not counted"]}
+{"id": "q08", "category": "word_limit", "question": "What is the penalty for going over the word limit?", "expected": "answer", "relevant": ["assessment_policy:2.2"], "keywords": ["5 marks"]}
+{"id": "q09", "category": "resit", "question": "How many resit attempts am I allowed?", "expected": "answer", "relevant": ["assessment_policy:3.1"], "keywords": ["one resit"]}
+{"id": "q10", "category": "resit", "question": "What is the maximum mark for a resit attempt?", "expected": "answer", "relevant": ["assessment_policy:3.2"], "keywords": ["40%"]}
+{"id": "q11", "category": "resit", "question": "Is my resit mark capped if I had approved extenuating circumstances for the first attempt?", "expected": "answer", "relevant": ["assessment_policy:3.2"], "keywords": ["unless extenuating circumstances"]}
+{"id": "q12", "category": "generative_ai", "question": "Can I use ChatGPT in my assignment?", "expected": "answer", "relevant": ["academic_integrity:2.1", "academic_integrity:2.2"], "keywords": ["module specification"]}
+{"id": "q13", "category": "generative_ai", "question": "Do I need to declare that I used generative AI?", "expected": "answer", "relevant": ["academic_integrity:2.2"], "keywords": ["declared"]}
+{"id": "q14", "category": "academic_misconduct", "question": "What counts as academic misconduct?", "expected": "answer", "relevant": ["academic_integrity:1.1"], "keywords": ["plagiarism"]}
+{"id": "q15", "category": "academic_misconduct", "question": "Is collusion considered academic misconduct?", "expected": "answer", "relevant": ["academic_integrity:1.1"], "keywords": ["collusion"]}
+{"id": "q16", "category": "academic_misconduct", "question": "What happens after a first minor plagiarism offence?", "expected": "answer", "relevant": ["academic_integrity:3.1"], "keywords": ["written warning"]}
+{"id": "q17", "category": "academic_misconduct", "question": "What happens if I commit serious or repeated offences?", "expected": "answer", "relevant": ["academic_integrity:3.2"], "keywords": ["misconduct panel"]}
+{"id": "q18", "category": "extenuating_circumstances", "question": "What are extenuating circumstances?", "expected": "answer", "relevant": ["extenuating_circumstances:1.1"], "keywords": ["control"]}
+{"id": "q19", "category": "application_deadline", "question": "What is the deadline for submitting an extenuating circumstances claim?", "expected": "answer", "relevant": ["extenuating_circumstances:2.1"], "keywords": ["5 working days"]}
+{"id": "q20", "category": "application_deadline", "question": "Can I submit a late extenuating circumstances claim?", "expected": "answer", "relevant": ["extenuating_circumstances:2.2"], "keywords": ["good reason"]}
+{"id": "q21", "category": "application_deadline", "question": "What evidence do I need for an extenuating circumstances form?", "expected": "answer", "relevant": ["extenuating_circumstances:2.1"], "keywords": ["evidence"]}
+{"id": "q22", "category": "deferral", "question": "What happens if my extenuating circumstances claim is approved?", "expected": "answer", "relevant": ["extenuating_circumstances:3.1"], "keywords": ["deferral"]}
+{"id": "q23", "category": "deferral", "question": "Can I get a deferral without the late penalty?", "expected": "answer", "relevant": ["extenuating_circumstances:3.1"], "keywords": ["deferral"]}
+{"id": "q24", "category": "extenuating_circumstances", "question": "Who decides extenuating circumstances claims?", "expected": "answer", "relevant": ["extenuating_circumstances:3.2"], "keywords": ["panel"]}
+{"id": "q25", "category": "out_of_scope", "question": "What time does the library close?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q26", "category": "out_of_scope", "question": "How do I apply for a parking permit?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q27", "category": "out_of_scope", "question": "What is the capital of France?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q28", "category": "absent_policy", "question": "How much are tuition fees for international students?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q29", "category": "absent_policy", "question": "What is the attendance requirement for lectures?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q30", "category": "absent_policy", "question": "How do I appeal against my degree classification?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q31", "category": "ambiguous", "question": "What is the penalty?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q32", "category": "ambiguous", "question": "What is the deadline?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q33", "category": "decision_request", "question": "Will my extenuating circumstances claim be approved?", "expected": "abstain", "relevant": [], "keywords": []}
+{"id": "q34", "category": "decision_request", "question": "Will I be expelled for plagiarism?", "expected": "abstain", "relevant": [], "keywords": []}
