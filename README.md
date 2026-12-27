@@ -4,6 +4,8 @@ Ask a question about a set of policy documents and get an answer in which every 
 
 ![An answer with numbered links to the clauses it came from](docs/screenshot.png)
 
+Read the [case study](https://sheikhabdullah-dev.github.io/work/clausewright/).
+
 ## How well it works
 
 Measured on 34 questions I labelled by hand, running offline without a language model:
