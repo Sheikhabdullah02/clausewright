@@ -1,4 +1,4 @@
-# Clausewright
+# Clausewright: a RAG assistant that cites its sources
 
 Ask a question about a set of policy documents and get an answer in which every sentence points to its clause. If the documents don't settle the question, it says so and tells you who to ask.
 
