@@ -16,5 +16,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: pip install -r requirements.txt pytest
-      - run: python -m pytest -q
+      - run: pip install -r requirements.txt -r requirements-vector.txt pytest
+      - run: python -m pytest -q -rs
+      - run: python -m clausewright compare-retrievers --out "$RUNNER_TEMP/comparison"

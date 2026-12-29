@@ -15,10 +15,10 @@ import sys
 import webbrowser
 from pathlib import Path
 
-from clausewright.cli import DEFAULT_DOCS, DEFAULT_STORE, DEMO_QUESTIONS, load_store
+from clausewright.cli import (DEFAULT_DOCS, DEFAULT_STORE, DEMO_QUESTIONS, RETRIEVERS,
+                              load_store, make_retriever)
 from clausewright.assistant import AssistantConfig, PolicyAssistant
 from clausewright.llm import LLMError, make_llm
-from clausewright.retrieval import BM25Retriever
 
 PAGE = Path(__file__).with_name("web_page.html")
 MAX_REQUEST_BYTES = 10_000
@@ -30,7 +30,8 @@ def build_info(bot: PolicyAssistant) -> dict:
     for c in bot.retriever.chunks:
         d = docs.setdefault(c.doc_id, {"title": c.doc_title, "year": c.year, "clauses": 0})
         d["clauses"] += 1
-    return {"rag_mode": bot.rag_mode, "llm": bot.llm is not None, "documents": list(docs.values()),
+    return {"rag_mode": bot.rag_mode, "retriever": bot.retriever.label, "llm": bot.llm is not None,
+            "documents": list(docs.values()),
             "clauses": len(bot.retriever.chunks), "examples": DEMO_QUESTIONS,
             "max_question_chars": bot.cfg.max_question_chars}
 
@@ -112,6 +113,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", default=str(DEFAULT_STORE))
     p.add_argument("--llm", choices=["offline", "anthropic", "gemini"], default=None,
                    help="answer generator (default: $RAG_LLM_PROVIDER or offline)")
+    p.add_argument("--retriever", choices=RETRIEVERS, default=None,
+                   help="clause search (default: $RAG_RETRIEVER or bm25)")
     p.add_argument("--open", action="store_true", help="open the page in the default browser")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
@@ -120,14 +123,20 @@ def main(argv: list[str] | None = None) -> int:
     except (LLMError, ImportError) as exc:
         print(f"Language model not available ({exc}); using offline mode.", file=sys.stderr)
         llm = None
-    bot = PolicyAssistant(BM25Retriever(load_store(Path(args.docs), Path(args.store))), llm, AssistantConfig())
+    chunks = load_store(Path(args.docs), Path(args.store))
+    try:
+        retriever = make_retriever(args.retriever, chunks)
+    except ValueError as exc:
+        print(f"Search not available ({exc}); using BM25 keyword search.", file=sys.stderr)
+        retriever = make_retriever("bm25", chunks)
+    bot = PolicyAssistant(retriever, llm, AssistantConfig(min_score=retriever.min_score))
     try:
         server = make_server(bot, args.port)
     except OSError:  # port in use: take any free one
         server = make_server(bot, 0)
         print(f"Port {args.port} is in use, so another free port was chosen.")
     url = f"http://127.0.0.1:{server.server_address[1]}/"
-    print(f"Policy assistant: {url}  ({bot.rag_mode}; Ctrl+C to stop)")
+    print(f"Policy assistant: {url}  ({bot.rag_mode}, {retriever.label} search; Ctrl+C to stop)")
     if args.open:
         webbrowser.open(url)
     try:

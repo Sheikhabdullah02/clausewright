@@ -1,0 +1,6 @@
+# optional: needed for --retriever vector or hybrid
+chromadb==1.5.9
+langchain-chroma==1.2.0
+langchain-core==1.9.8
+# chromadb 1.5.9 fails with tokenizers 1.x
+tokenizers==0.23.3

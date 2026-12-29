@@ -30,7 +30,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from clausewright.assistant import PolicyAssistant
+from clausewright.assistant import AssistantConfig, PolicyAssistant
 from clausewright.retrieval import BM25Retriever
 
 
@@ -158,7 +158,19 @@ def run_evaluation(assistant: PolicyAssistant, items: list[EvalItem], pause: flo
     `pause` seconds are waited before each model call, to stay under free-tier
     rate limits; it is not included in the measured latency."""
     retr = assistant.retriever
-    with_title = BM25Retriever(retr.chunks, retr.k1, retr.b, retr.synonyms, include_doc_title=True)
+    config = {"top_k": assistant.cfg.top_k, "min_score": assistant.cfg.min_score,
+              "min_coverage": assistant.cfg.min_coverage}
+    if isinstance(retr, BM25Retriever):
+        with_title = BM25Retriever(retr.chunks, retr.k1, retr.b, retr.synonyms,
+                                   include_doc_title=True)
+        config |= {"k1": retr.k1, "b": retr.b}
+        retrieval = {"bm25_section_and_text (original)": retrieval_metrics(retr, items),
+                     "bm25_with_doc_title": retrieval_metrics(with_title, items)}
+    else:
+        config |= {"retriever": retr.label}
+        retrieval = {retr.label: retrieval_metrics(retr, items)}
+    config |= {"generator": assistant.generator.name,
+               "language_model": assistant.llm.name if assistant.llm else None}
     def paced(fn, q):
         if pause and assistant.llm:
             time.sleep(pause)
@@ -170,12 +182,8 @@ def run_evaluation(assistant: PolicyAssistant, items: list[EvalItem], pause: flo
     baseline_available = any(a.mode != "baseline-unavailable" for a in base.values())
     return {
         "dataset_size": len(items),
-        "config": {"top_k": assistant.cfg.top_k, "min_score": assistant.cfg.min_score,
-                   "min_coverage": assistant.cfg.min_coverage, "k1": retr.k1, "b": retr.b,
-                   "generator": assistant.generator.name,
-                   "language_model": assistant.llm.name if assistant.llm else None},
-        "retrieval": {"bm25_section_and_text (original)": retrieval_metrics(retr, items),
-                      "bm25_with_doc_title": retrieval_metrics(with_title, items)},
+        "config": config,
+        "retrieval": retrieval,
         "rag": score_answers(items, rag, assistant.rag_mode),
         "baseline": (score_answers(items, base, next(iter(base.values())).mode)
                      if baseline_available else
@@ -240,4 +248,43 @@ def run_cli_evaluation(assistant: PolicyAssistant, dataset: Path, out_dir: Path,
     report = write_report(results, out_dir)
     print(report.read_text(encoding="utf-8"))
     print(f"Full results: {Path(out_dir) / 'eval_results.json'}")
+    return 0
+
+
+def compare_retrievers(retrievers: list, items: list[EvalItem]) -> str:
+    """Markdown table of the same questions run through each retriever, offline,
+    so that only the retrieval method differs."""
+    answerable = sum(it.expected == "answer" for it in items)
+    columns = []
+    for r in retrievers:
+        bot = PolicyAssistant(r, None, AssistantConfig(min_score=r.min_score))
+        found = retrieval_metrics(r, items)
+        rag = score_answers(items, {it.id: bot.ask(it.question) for it in items}, bot.rag_mode)
+        columns.append((r.label, found, rag))
+    rows = [(f"Right clause ranked first (P@1, {answerable} questions)", "found", "precision@1"),
+            (f"Right clause in the top 3 (recall@3, {answerable})", "found", "recall@3"),
+            (f"Mean reciprocal rank ({answerable})", "found", "mrr"),
+            (f"Answers judged correct ({answerable})", "rag", "answer_correctness"),
+            ("Citation precision", "rag", "citation_precision"),
+            (f"Answer or decline chosen correctly ({len(items)})", "rag", "abstention_accuracy"),
+            ("Wrongly declined", "rag", "false_abstentions"),
+            ("Wrongly answered", "rag", "false_answers")]
+    lines = ["# Retriever comparison", "",
+             f"The same {len(items)} hand-labelled questions (eval/questions.jsonl), {answerable} of "
+             "them answerable, offline with no language model. "
+             "Reproduce with `python -m clausewright compare-retrievers`.", "",
+             "| Measure | " + " | ".join(label for label, _, _ in columns) + " |",
+             "|---|" + "---|" * len(columns)]
+    for title, source, key in rows:
+        values = [(found if source == "found" else rag)[key] for _, found, rag in columns]
+        cells = [", ".join(v) or "none" if isinstance(v, list) else _fmt(v) for v in values]
+        lines.append(f"| {title} | " + " | ".join(cells) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def run_retriever_comparison(retrievers: list, dataset: Path, out_dir: Path) -> int:
+    text = compare_retrievers(retrievers, load_dataset(dataset))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "retriever_comparison.md").write_text(text, encoding="utf-8")
+    print(text)
     return 0

@@ -254,8 +254,8 @@ function renderAnswer(a, title) {
 
 function renderRetrieval(a) {
   const card = el("section", "card fade"); card.setAttribute("aria-labelledby", "ret-h"); const h = el("h3", null, "Clauses the search found"); h.id = "ret-h"; card.appendChild(h);
-  if (!a.retrieval || !a.retrieval.length) { card.appendChild(el("p", "plain", "No clause matched any word in the question.")); return card; }
-  card.appendChild(el("p", "mode", "Ranked by BM25 keyword relevance. Scores compare clauses for this question only; they are not probabilities."));
+  if (!a.retrieval || !a.retrieval.length) { card.appendChild(el("p", "plain", "No clause matched the question.")); return card; }
+  card.appendChild(el("p", "mode", "Ranked by " + ({ vector: "meaning (vector search)", hybrid: "keywords and meaning (hybrid search)" }[(info || {}).retriever] || "BM25 keyword relevance") + ". Scores compare clauses for this question only; they are not probabilities."));
   const used = new Set((a.citations || []).map(c => c.chunk_id)); const top = a.retrieval[0].score || 1;
   a.retrieval.forEach(r => { const row = el("div", "clause"); const num = el("div", "num", r.clause || clauseNumber(r)); num.appendChild(el("small", null, "Rank " + r.rank)); row.appendChild(num);
     const body = el("div"); body.append(el("p", "cite", r.citation), el("p", "t", r.text));

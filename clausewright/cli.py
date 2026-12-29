@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from clausewright.retrieval import BM25Retriever
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOCS = ROOT / "policies"
 DEFAULT_STORE = ROOT / "data" / "chunks.jsonl"
+RETRIEVERS = ("bm25", "vector", "hybrid")
 
 DEMO_QUESTIONS = [
     "What mark do I get if I submit coursework after the deadline?",
@@ -48,12 +50,32 @@ def load_store(docs: Path, store: Path) -> list:
     return load_chunks(store)
 
 
+def make_retriever(name: str | None, chunks: list):
+    """'bm25' | 'vector' | 'hybrid'; defaults to $RAG_RETRIEVER or 'bm25'."""
+    name = (name or os.environ.get("RAG_RETRIEVER") or "bm25").strip().lower()
+    if name not in RETRIEVERS:
+        raise ValueError(f"unknown retriever '{name}' (use {', '.join(RETRIEVERS)})")
+    if name == "bm25":
+        return BM25Retriever(chunks)
+    try:
+        from clausewright.vector import HybridRetriever, VectorRetriever
+    except ImportError as exc:
+        raise ValueError(f"the {name} retriever needs extra packages: "
+                         "pip install -r requirements-vector.txt") from exc
+    try:
+        vector = VectorRetriever(chunks)
+    except Exception as exc:  # the first run downloads the model, which can fail in many ways
+        raise ValueError(f"could not load the embedding model: {exc}") from exc
+    return vector if name == "vector" else HybridRetriever(BM25Retriever(chunks), vector)
+
+
 def build_assistant(args) -> PolicyAssistant:
     chunks = load_store(Path(args.docs), Path(args.store))
-    cfg = AssistantConfig(top_k=args.top_k)
+    retriever = make_retriever(args.retriever, chunks)
+    cfg = AssistantConfig(top_k=args.top_k, min_score=retriever.min_score)
     if args.min_score is not None:
         cfg.min_score = args.min_score
-    return PolicyAssistant(BM25Retriever(chunks), make_llm(args.llm), cfg)
+    return PolicyAssistant(retriever, make_llm(args.llm), cfg)
 
 
 def print_answer(ans, show_retrieval: bool) -> None:
@@ -62,7 +84,7 @@ def print_answer(ans, show_retrieval: bool) -> None:
         print(f"ABSTAINED ({ans.reason})")
     print(ans.render())
     if show_retrieval and ans.retrieval:
-        print("\nRetrieved clauses (BM25 scores are relevance values, not probabilities):")
+        print("\nRetrieved clauses (scores are relevance values, not probabilities):")
         for r in ans.retrieval:
             print(f"  #{r['rank']} score={r['score']:.3f}  {r['citation']}\n      {r['text']}")
         if ans.signals:
@@ -80,6 +102,8 @@ def main(argv: list[str] | None = None) -> int:
     common.add_argument("--store", default=str(DEFAULT_STORE), help="JSONL chunk store")
     common.add_argument("--llm", choices=["offline", "anthropic", "gemini"], default=None,
                         help="answer generator (default: $RAG_LLM_PROVIDER or offline)")
+    common.add_argument("--retriever", choices=RETRIEVERS, default=None,
+                        help="clause search (default: $RAG_RETRIEVER or bm25)")
     common.add_argument("--top-k", type=int, default=3)
     common.add_argument("--min-score", type=float, default=None)
     common.add_argument("-v", "--verbose", action="store_true")
@@ -87,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("ingest", parents=[common], help="parse policies and (re)write the chunk store")
     for name, help_ in (("ask", "answer a question with RAG"),
                         ("compare", "baseline (no documents) vs RAG for one question"),
-                        ("search", "show BM25 retrieval diagnostics only")):
+                        ("search", "show retrieval diagnostics only")):
         sp = sub.add_parser(name, parents=[common], help=help_)
         sp.add_argument("question")
         sp.add_argument("--json", action="store_true", help="print the full answer as JSON")
@@ -96,9 +120,14 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("demo", parents=[common], help="run the demo questions")
     ev = sub.add_parser("evaluate", parents=[common], help="run the evaluation dataset")
     ev.add_argument("--dataset", default=str(ROOT / "eval" / "questions.jsonl"))
-    ev.add_argument("--out", default=str(ROOT / "results"))
+    ev.add_argument("--out", default=None,
+                    help="report folder (default: results, or results/<retriever>)")
     ev.add_argument("--pause", type=float, default=0.0,
                     help="seconds to wait before each model call (free-tier rate limits)")
+    cr = sub.add_parser("compare-retrievers", parents=[common],
+                        help="measure bm25, vector and hybrid on the evaluation dataset (offline)")
+    cr.add_argument("--dataset", default=str(ROOT / "eval" / "questions.jsonl"))
+    cr.add_argument("--out", default=str(ROOT / "results"))
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.WARNING,
                         format="%(levelname)s %(name)s: %(message)s")
@@ -108,12 +137,20 @@ def main(argv: list[str] | None = None) -> int:
             return run_ingest(Path(args.docs), Path(args.store))
         if args.cmd == "evaluate":
             from clausewright.evaluation import run_cli_evaluation
-            return run_cli_evaluation(build_assistant(args), Path(args.dataset), Path(args.out),
-                                      args.pause)
+            bot = build_assistant(args)
+            label = bot.retriever.label
+            out = args.out or (ROOT / "results" if label == "bm25" else ROOT / "results" / label)
+            return run_cli_evaluation(bot, Path(args.dataset), Path(out), args.pause)
+        if args.cmd == "compare-retrievers":
+            from clausewright.evaluation import run_retriever_comparison
+            chunks = load_store(Path(args.docs), Path(args.store))
+            return run_retriever_comparison([make_retriever(n, chunks) for n in RETRIEVERS],
+                                            Path(args.dataset), Path(args.out))
         bot = build_assistant(args)
         if args.cmd == "search":
             hits = bot.retriever.search(args.question, args.top_k)
-            print(f"Query terms: {bot.retriever.query_terms(args.question)}")
+            if isinstance(bot.retriever, BM25Retriever):
+                print(f"Query terms: {bot.retriever.query_terms(args.question)}")
             if not hits:
                 print("No clause matched.")
             for h in hits:

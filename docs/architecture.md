@@ -36,6 +36,12 @@ flowchart LR
     CLI[cli.py] --> IF & BM & ANS & EV
 ```
 
+`vector.py` (optional) adds two retrievers that return the same hits as BM25:
+`VectorRetriever` (LangChain, Chroma, local MiniLM embeddings) and
+`HybridRetriever` (BM25 and vector scores, each scaled to its best hit, then
+averaged). The evidence checks and citation validation are the same for all
+three; the evaluation is in `results/retriever_comparison.md`.
+
 ## Question flow (`PolicyAssistant.ask`)
 
 ```mermaid

@@ -116,6 +116,9 @@ class BM25Retriever:
     """Okapi BM25 over clause chunks. Each chunk is indexed as its section title
     plus clause text, so a clause also matches its heading's terms."""
 
+    label = "bm25"
+    min_score = 1.0  # default evidence floor on the top hit's raw score
+
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75,
                  synonyms: dict[str, tuple[str, ...]] | None = None,
                  include_doc_title: bool = False):
